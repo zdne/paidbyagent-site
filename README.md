@@ -25,13 +25,7 @@ Built with [Eleventy](https://www.11ty.dev/). D3 is loaded via CDN in
 
 ## Content source: briefed
 
-Daily posts are published from the
-[`briefed`](https://github.com/zdne/briefed) pipeline: its
-`daily-digest.yml` workflow generates a briefing, checks out this repo, adds
-one new file under `site/posts/`, and pushes — which triggers this repo's own
-deploy below. `briefed` never renders HTML or touches templates/CSS; it only
-ever writes a Markdown file with front matter. The interface between the two
-repos is that front-matter shape:
+The daily workflow in [Briefed](https://github.com/zdne/briefed) publishes the Markdown briefing under `site/posts/` and refreshes `data/weekly-topic-share.json` with aggregate counts for completed UTC weeks. The homepage and consulting page use the same snapshot at build time. Each briefing uses this front matter:
 
 ```yaml
 ---
