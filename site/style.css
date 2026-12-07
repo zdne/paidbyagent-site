@@ -238,21 +238,25 @@ footer a {
 .diagram-trust-label { fill: var(--fg); font-family: var(--ui-font); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .signal-chart { margin-top: 32px; max-width: 760px; }
 .signal-row { display: grid; grid-template-columns: 180px 1fr 80px; align-items: center; gap: 18px; margin-bottom: 20px; }
-.signal-row .signal-label { font-family: var(--ui-font); font-size: 16px; font-weight: 600; color: var(--fg); }
 .signal-track { height: 10px; background: var(--line); position: relative; }
 .signal-fill { height: 100%; background: var(--fg); }
 .signal-count { font-family: var(--ui-font); font-size: 14px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .momentum-section .chart-note { color: var(--muted); font-family: var(--ui-font); font-size: 12px; margin: 30px 0 0; }
-.topic-share { max-width: 760px; margin: 2rem 0; }
-.topic-share figcaption { font: 600 18px/1.35 var(--ui-font); }
-.topic-share svg { width: 100%; height: auto; display: block; }
-.topic-share .grid { stroke: var(--line); }
-.topic-share .bar { fill: var(--fg); }
-.topic-share text { fill: var(--muted); font: 12px var(--ui-font); }
-.topic-share .chart-note, .topic-share details { font: 14px/1.5 var(--ui-font); }
+.topic-share { margin: 44px 0 0; max-width: 760px; }
+.topic-share figcaption, .signal-row .signal-label { font-family: var(--ui-font); font-size: 16px; font-weight: 600; }
+.share-plot { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; margin: 22px 0 14px; color: var(--muted); font: 12px/1 var(--ui-font); font-variant-numeric: tabular-nums; }
+.share-scale { display: flex; flex-direction: column; justify-content: space-between; text-align: right; margin: -6px 0; }
+.share-plot svg { width: 100%; height: 96px; overflow: visible; }
+.share-plot svg * { fill: none; vector-effect: non-scaling-stroke; }
+.share-grid { stroke: var(--line); }
+.share-line { stroke: var(--fg); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.share-dates { grid-column: 2; display: flex; justify-content: space-between; }
+.topic-share .chart-note { margin: 12px 0; }
+.topic-share details { font: 14px/1.5 var(--ui-font); }
 .topic-share summary { cursor: pointer; }
-.topic-share table { width: 100%; border-collapse: collapse; margin-top: .75rem; }
-.topic-share th, .topic-share td { padding: .25rem; text-align: right; border-bottom: 1px solid var(--line); }
+.topic-share summary::marker { color: var(--muted); }
+.topic-share table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.topic-share th, .topic-share td { padding: 5px 0; text-align: right; border-bottom: 1px solid var(--line); }
 .topic-share th:first-child { text-align: left; }
 
 .practice-section, .engagements, .why-section, .momentum-section, .audience-section, .faq-section { border-bottom: 1px solid var(--line); padding: 72px 0; }
@@ -305,7 +309,7 @@ footer a {
   .practice-section, .engagements, .why-section, .momentum-section, .audience-section, .faq-section { padding: 52px 0; }
   .framework-diagram { margin-top: 30px; }
   .signal-row { grid-template-columns: 108px 1fr 56px; gap: 12px; }
-  .signal-row .signal-label { font-size: 14px; }
+  .topic-share figcaption, .signal-row .signal-label { font-size: 14px; }
   .practice-card, .engagement-card { padding: 20px; }
   .trust-layer { padding: 20px; }
   .engagement-grid { grid-auto-columns: minmax(260px, 82vw); }

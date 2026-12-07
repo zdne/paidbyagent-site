@@ -1,27 +1,19 @@
 {% if topicShare %}
 <figure class="topic-share">
   <figcaption>Share of monitored items about agentic payments</figcaption>
-  <svg viewBox="0 0 490 142" role="img" aria-label="Weekly topic share. Counts and percentages for each week follow in the data table.">
-    <g class="grid">
-      <path d="M40 12H480 M40 62H480 M40 112H480" fill="none"/>
-    </g>
-    <g text-anchor="end">
-      <text x="35" y="16">{{ topicShare.ceiling }}%</text>
-      <text x="35" y="66">{{ topicShare.middle }}%</text>
-      <text x="35" y="116">0%</text>
-    </g>
-    {% for week in topicShare.rows %}
-    <rect class="bar" x="{{ week.x }}" width="{{ week.width }}" y="{{ week.y }}" height="{{ week.height }}">
-      <title>Week of {{ week.label }} · {{ week.share }} ({{ week.matched }} of {{ week.total }})</title>
-    </rect>
-    {% endfor %}
-    <text x="40" y="135">{{ topicShare.first.label }}</text>
-    <text x="480" y="135" text-anchor="end">{{ topicShare.last.label }}</text>
-  </svg>
-  <p class="chart-note">Each bar shows the percentage of items matching agentic payment terms in a full Sunday–Saturday week (UTC). We exclude manual clips and the seven retired Reddit feeds throughout.</p>
+  <div class="share-plot" role="img" aria-label="Weekly topic share from {{ topicShare.first.label }} to {{ topicShare.last.label }}. Weekly values are in the table below.">
+    <div class="share-scale" aria-hidden="true"><span>{{ topicShare.ceiling }}%</span><span>{{ topicShare.middle }}%</span><span>0%</span></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="share-grid" d="M0 0H100 M0 50H100 M0 100H100"/>
+      {% for line in topicShare.lines %}<polyline class="share-line" points="{{ line }}"/>{% endfor %}
+      {% for point in topicShare.isolated %}<line class="share-line" x1="{{ point.x }}" x2="{{ point.x }}" y1="{{ point.y }}" y2="{{ point.y }}"/>{% endfor %}
+    </svg>
+    <div class="share-dates" aria-hidden="true"><span>{{ topicShare.first.label }}</span><span>{{ topicShare.last.label }}</span></div>
+  </div>
+  <p class="chart-note">Weekly share of monitored items matching agentic payment terms. Each week runs Sunday–Saturday (UTC).</p>
   <details>
     <summary>Weekly counts and method</summary>
-    <p class="chart-note">We check titles and the first 2,500 characters of each item for named protocols such as x402 or language connecting agents to payments, purchases, wallets, or treasury. Each archived item counts once. The result estimates topic coverage across the sources we monitor.</p>
+    <p class="chart-note">We check titles and the first 2,500 characters of each item for named protocols such as x402 or language connecting agents to payments, purchases, wallets, or treasury. We exclude manual clips and the seven retired Reddit feeds throughout. Each eligible item counts once. The result estimates topic coverage across the sources we monitor.</p>
     <table>
       <thead><tr><th scope="col">Week of</th><th scope="col">Matched</th><th scope="col">Monitored</th><th scope="col">Share</th></tr></thead>
       <tbody>{% for week in topicShare.rows | reverse %}

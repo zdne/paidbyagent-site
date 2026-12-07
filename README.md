@@ -25,7 +25,7 @@ Built with [Eleventy](https://www.11ty.dev/). D3 is loaded via CDN in
 
 ## Content source: briefed
 
-The daily workflow in [Briefed](https://github.com/zdne/briefed) publishes the Markdown briefing under `site/posts/` and refreshes `data/weekly-topic-share.json` with aggregate counts for completed UTC weeks. The homepage and consulting page use the same snapshot at build time. Each briefing uses this front matter:
+The daily workflow in [Briefed](https://github.com/zdne/briefed) publishes the Markdown briefing under `site/posts/` and refreshes `data/weekly-topic-share.json` with aggregate counts for completed UTC weeks. The consulting page uses the snapshot at build time. Each briefing uses this front matter:
 
 ```yaml
 ---

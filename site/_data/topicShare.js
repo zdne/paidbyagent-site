@@ -7,15 +7,28 @@ export default function () {
   if (!weeks.length) return null;
   const shares = weeks.map(({matched, total}) => total ? 100 * matched / total : null);
   const ceiling = Math.max(10, Math.ceil(Math.max(...shares) / 10) * 10);
-  const step = 440 / weeks.length;
+  const segments = [];
+  let segment = [];
   const rows = weeks.map((week, i) => {
-    const height = 100 * shares[i] / ceiling;
+    const share = shares[i];
+    const x = weeks.length === 1 ? 50 : 100 * i / (weeks.length - 1);
+    const y = share === null ? null : 100 - share / ceiling * 100;
+    if (y === null) {
+      segment = [];
+    } else {
+      if (!segment.length) segments.push(segment);
+      segment.push({ x, y });
+    }
     return {
       ...week,
       label: dateFormat.format(new Date(week.start)),
-      share: shares[i] === null ? "—" : shares[i].toFixed(1) + "%",
-      x: 40 + (i + 0.1) * step, width: 0.8 * step, y: 112 - height, height
+      share: share === null ? "—" : share.toFixed(1) + "%"
     };
   });
-  return { rows, ceiling, middle: ceiling / 2, first: rows[0], last: rows.at(-1) };
+  return {
+    rows, ceiling, middle: ceiling / 2, first: rows[0], last: rows.at(-1),
+    lines: segments.filter(points => points.length > 1)
+      .map(points => points.map(({ x, y }) => x + "," + y).join(" ")),
+    isolated: segments.filter(points => points.length === 1).map(points => points[0])
+  };
 }
