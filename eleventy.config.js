@@ -1,5 +1,16 @@
+import { createHash } from "node:crypto";
+import { copyFileSync, readFileSync } from "node:fs";
+
 export default function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy("site/style.css");
+  const cssSource = "site/style.css";
+  const cssHash = createHash("sha256").update(readFileSync(cssSource)).digest("hex").slice(0, 16);
+  const cssFile = `style.${cssHash}.css`;
+  eleventyConfig.addGlobalData("stylesheetPath", "/" + cssFile);
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    copyFileSync(cssSource, `${dir.output}/${cssFile}`);
+  });
+  eleventyConfig.addPassthroughCopy(cssSource);
+  eleventyConfig.addWatchTarget(cssSource, { resetConfig: true });
   eleventyConfig.addPassthroughCopy("site/robots.txt");
   eleventyConfig.addPassthroughCopy("site/favicon.svg");
   eleventyConfig.addPassthroughCopy("site/favicon.png");
